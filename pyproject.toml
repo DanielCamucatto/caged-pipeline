@@ -1,0 +1,75 @@
+[project]
+name = "caged"
+version = "0.1.0"
+description = "Brazil's formal employment microdata (Novo Caged) as typed Parquet, DuckDB marts and an HTTP API, reconciled with the official releases"
+readme = "README.md"
+authors = [{ name = "Daniel Camuçatto" }]
+requires-python = ">=3.14"
+dependencies = [
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.0",
+    "polars>=2.2.0",
+    "pydantic>=2.14.4",
+    "typer>=0.29.3",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+caged = "caged:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.17.0",
+    "hypothesis>=6.170.27",
+    "mypy>=2.4.1",
+    "pyftpdlib>=2.2.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "N", "S", "C4", "PTH", "RET", "TC"]
+ignore = ["S101", "S603", "S607", "S608", "TC001", "TC002", "TC003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+# One-off script over the Ministry's spreadsheet; expat in Python 3.14 refuses entity expansion attacks.
+"scripts/*" = ["S314"]
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["duckdb.*"]
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pyftpdlib.*"]  # test-only FTP server, untyped
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers -p no:cacheprovider"
+markers = ["data: needs the real microdata (data/caged.duckdb)"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["caged"]
+# Ingest converts files in worker processes.
+concurrency = ["multiprocessing"]
+parallel = true
+omit = ["src/caged/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
