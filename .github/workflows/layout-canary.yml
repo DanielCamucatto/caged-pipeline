@@ -1,0 +1,22 @@
+# The Ministry can change the file layout without notice. Once a month, fetch the newest
+# files and run them through the ingest contract, so a change is found before it breaks a build.
+name: Layout canary
+
+on:
+  schedule:
+    - cron: '0 12 5 * *'
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: command -v 7z || (sudo apt-get update && sudo apt-get install -y 7zip)
+      - run: uv sync --locked --no-dev
+      - name: Download the last two published months
+        run: uv run caged download --since "$(date -d '2 months ago' +%Y%m)"
+      - name: Check them against the layout contract
+        run: uv run caged ingest
