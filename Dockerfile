@@ -17,9 +17,12 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-editable
 
 FROM ${PYTHON_IMAGE}
+# Changes once a day in CI, so the cached apt layer cannot hide security fixes for long.
+ARG APT_REFRESH=manual
 # 7-Zip reads the Ministry's archives during ingest. pip is not needed at runtime and
 # carries its own vendored copies of urllib3 and msgpack, so it goes.
-RUN apt-get update \
+RUN echo "apt refresh: ${APT_REFRESH}" \
+ && apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends 7zip \
  && rm -rf /var/lib/apt/lists/* \
