@@ -134,6 +134,14 @@ src/caged/reference/     code tables from the Ministry's layout spreadsheet
 
 Novo Caged microdata are published by the Ministry of Labour and Employment at `ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED`. This repository contains no data, only code and the public code tables (states, sectors, occupations).
 
+## Related reading (pt-BR)
+
+- [A bolha de TI estourou? O que os dados mostram](https://danielcamucatto.dev.br/artigos/bolha-de-ti-o-que-os-dados-mostram/?utm_source=github&utm_medium=readme&utm_campaign=caged-pipeline)
+
+## Author
+
+Built by [Daniel Camuçatto](https://danielcamucatto.dev.br/?utm_source=github&utm_medium=readme&utm_campaign=caged-pipeline), who writes about software engineering and security with AI agents at [danielcamucatto.dev.br/artigos](https://danielcamucatto.dev.br/artigos/?utm_source=github&utm_medium=readme&utm_campaign=caged-pipeline) (pt-BR).
+
 ## License
 
 MIT
